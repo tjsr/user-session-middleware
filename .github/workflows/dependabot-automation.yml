@@ -27,9 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: tjsr/eslint-config/.github/actions/dependabot@be34adbb7820a57447e9529fc10aec3cb6e43115
+      - uses: tjsr/eslint-config/.github/actions/dependabot@012fd14972ad83256715a156bac6c96aae1eb255
         with:
           scope: linter
           workflows: '[".github/workflows/build.yml"]'
           # An existing automation token also lets merges trigger downstream push workflows.
           token: ${{ secrets.TJSR_AUTOMATION_TOKEN || github.token }}
+          rebase-token: ${{ secrets.TJSR_DEPENDABOT_REBASE_TOKEN }}
