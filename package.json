@@ -19,9 +19,9 @@
     }
   },
   "scripts": {
-    "build": "rimraf dist && tsc",
+    "build": "rimraf dist && node node_modules/typescript-compiler/bin/tsc",
     "prebuild:dev": "linkteam -i",
-    "build:dev": "tsc -w",
+    "build:dev": "node node_modules/typescript-compiler/bin/tsc -w",
     "build:dist": "rimraf dist && tsc -p tsconfig.publish.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.cjs",
     "check": "npx npm-check",
     "clean": "npx rimraf build dist coverage",
@@ -79,7 +79,8 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.5",
     "vitest-mock-express": "^2.2.0",
-    "express": "5.3.0"
+    "express": "5.3.0",
+    "typescript-compiler": "npm:typescript@^7.1.2"
   },
   "dependencies": {
     "@tjsr/mysql-pool-utils": "^0.2.2",
