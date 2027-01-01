@@ -57,7 +57,7 @@ jobs:
 
     - run: npm run test
     - name: Lint middleware and test fixture compatibility
-      run: node node_modules/eslint/bin/eslint.js --config eslint.config.mjs src/middleware/sessionErrorHandler.ts src/utils/apiMiddlewareUtils.ts src/utils/apiMiddlewareUtils.test.ts src/middleware/setSessionCookie.ts src/utils/testing/context/session.ts src/utils/testing/apiTestUtils.ts src/utils/testing/supertestUtils.ts
+      run: node --require ./scripts/eslint-typescript-compat.cjs node_modules/eslint/bin/eslint.js --config eslint.config.mjs src/middleware/sessionErrorHandler.ts src/utils/apiMiddlewareUtils.ts src/utils/apiMiddlewareUtils.test.ts src/middleware/setSessionCookie.ts src/utils/testing/context/session.ts src/utils/testing/apiTestUtils.ts src/utils/testing/supertestUtils.ts
     - name: Verify release baseline (read only)
       if: matrix.node == 24
       run: node scripts/check-release.cjs
